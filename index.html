@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f7f4"><title>صلاتي | Saleti</title>
+<style>
+:root{--g:#08765b;--gd:#174437;--gold:#ad8734;--bg:#f3f7f3;--card:#fff;--muted:#87938c;--line:#e6ece7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--gd);font-family:Tahoma,Arial,sans-serif;padding-bottom:86px}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:15px 19px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:25px;font-weight:800;color:var(--g)}.mark{background:var(--g);color:#fff;border-radius:15px;padding:12px;font-size:22px}
+main{max-width:720px;margin:auto;padding:16px}.page{display:none}.page.active{display:block}
+h1{font-size:25px}h2{font-size:22px;margin:7px 0 16px}h3{font-size:18px;margin:0 0 13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:23px;padding:18px;margin:0 0 15px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted,small{color:var(--muted)}
+.tag{background:#e9f2ec;color:var(--g);border-radius:22px;padding:8px 12px;font-size:13px}
+button,select,input{font:inherit}button{border:0;background:var(--g);color:white;padding:12px 16px;border-radius:13px;cursor:pointer}
+button.alt{background:#e8f1eb;color:var(--g)}button:disabled{opacity:.5}
+select,input{width:100%;padding:13px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--gd);margin:6px 0 12px}
+.prayer{display:flex;justify-content:space-between;padding:13px 3px;border-bottom:1px solid var(--line)}.prayer:last-child{border:0}.time{font-weight:bold;color:var(--g);direction:ltr}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mini{background:var(--bg);border-radius:17px;padding:15px;min-height:100px}.mini strong{display:block;font-size:20px;margin-top:9px}
+.verse{font-size:23px;line-height:2.1;text-align:center;padding:14px 3px}
+.pill{display:inline-block;background:var(--bg);padding:10px 14px;border-radius:25px;margin:4px;cursor:pointer}
+.item{padding:15px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.surah{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.num{background:#e9f2ec;color:var(--g);padding:11px;border-radius:12px}
+.surahname{flex:1}.surahname b{display:block}.ayah{font-size:23px;line-height:2.2;text-align:center;padding:17px 4px;border-bottom:1px solid var(--line)}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:10;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 2px max(10px,env(safe-area-inset-bottom))}
+.nav{background:none;color:#85918a;padding:5px 7px;font-size:11px;display:flex;flex-direction:column;gap:4px;align-items:center}.nav b{font-size:22px;font-weight:400}.nav.active{color:var(--gold)}
+.counter{text-align:center;font-size:48px;color:var(--g);padding:20px}
+.notice{background:#fff4d9;color:#775d20;padding:13px;border-radius:14px;font-size:13px;line-height:1.8}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px 5px;border-bottom:1px solid var(--line);text-align:center}th{color:var(--g)}
+#readerText{line-height:2}
+body.dark{--bg:#101a16;--card:#1c2a23;--gd:#e5eee7;--muted:#a9b8ae;--line:#34453b}body.dark select,body.dark input{background:#1c2a23;color:#e5eee7}
+</style></head>
+<body>
+<header><div class="logo">صلاتي / saleti</div><div class="mark">۞</div></header>
+<main>
+<section id="home" class="page active">
+<h2>الرئيسية</h2>
+<div class="card"><div class="row"><h3>مواقيت الصلاة اليوم</h3><span class="tag" id="homeCity">تونس</span></div><p id="todayDate" class="muted">تحميل التاريخ...</p><div id="homeTimes">جاري تحميل المواقيت...</div><button class="alt" onclick="go('prayer')">كل المواقيت</button></div>
+<div class="card"><div class="row"><h3>رسالة اليوم</h3><span class="tag">تذكير</span></div><div class="verse">﴿فَإِنَّ مَعَ الْعُسْرِ يُسْرًا﴾</div></div>
+<div class="card"><h3>متابعة ختمة القرآن</h3><div class="grid"><div class="mini">خطة القراءة<strong id="planShow">صفحة يومياً</strong></div><div class="mini">آخر موضع محفوظ<strong id="lastShow">لم يُحفظ بعد</strong></div></div><p class="muted">احفظ آخر سورة قرأت فيها وتابع تقدّمك.</p><button onclick="go('quran')">فتح القرآن</button></div>
+<div class="card"><h3>اختصارات</h3><span class="pill" onclick="go('adhkar')">أذكار اليوم</span><span class="pill" onclick="go('tasbih')">المسبحة</span><span class="pill" onclick="go('year')">تقويم السنة</span><span class="pill" onclick="go('search')">بحث شامل</span></div>
+</section>
+<section id="prayer" class="page"><h2>مواقيت الصلاة</h2><div class="card"><label>الولاية</label><select id="city" onchange="loadPrayer()"></select><div class="row"><span class="muted" id="prayerDate"></span><span class="tag">توقيت تونس</span></div><div id="prayerList">تحميل...</div><button onclick="loadPrayer()">تحديث</button><p class="notice">الحساب مضبوط على زاوية الفجر 18° والعشاء 18° والعصر القياسي. قد تختلف الدقائق عن الجدول الرسمي المحلي؛ اتبع إعلان جامعك أو وزارة الشؤون الدينية عند الاختلاف.</p></div></section>
+<section id="year" class="page"><h2>تقويم مواقيت السنة</h2><div class="card"><label>الولاية</label><select id="yearCity" onchange="loadYear()"></select><label>السنة الميلادية</label><select id="yearNum" onchange="loadYear()"></select><p class="muted" id="yearStatus">اختر السنة لعرض أيامها.</p><div style="overflow:auto"><table><thead><tr><th>التاريخ</th><th>الفجر</th><th>الشروق</th><th>الظهر</th><th>العصر</th><th>المغرب</th><th>العشاء</th></tr></thead><tbody id="yearRows"></tbody></table></div></div></section>
+<section id="quran" class="page"><h2>القرآن الكريم</h2><div class="card"><input id="surahFilter" placeholder="ابحث عن سورة بالاسم أو الرقم" oninput="drawSurahs()"><div id="surahList">تحميل فهرس السور...</div></div></section>
+<section id="reader" class="page"><div class="row"><button class="alt" onclick="go('quran')">رجوع</button><button onclick="saveLast()">حفظ آخر موضع</button></div><div class="card"><h2 id="readerTitle">القرآن الكريم</h2><div id="readerText">اختر سورة.</div></div></section>
+<section id="adhkar" class="page"><h2>الأذكار</h2><div class="card"><select id="zekrCategory" onchange="drawAzkar()"><option value="morning">أذكار الصباح</option><option value="evening">أذكار المساء</option><option value="after">أذكار بعد الصلاة</option><option value="sleep">أذكار النوم</option></select><div id="zekrList"></div><p class="notice">هذه مجموعة مختارة وليست موسوعة كاملة. راجع النصوص مع مصدر موثوق قبل اعتمادها للنشر.</p></div></section>
+<section id="tasbih" class="page"><h2>المسبحة الإلكترونية</h2><div class="card" style="text-align:center"><span class="tag">عداد محفوظ على جهازك</span><div id="counter" class="counter">0</div><button style="width:100%;padding:22px;font-size:20px" onclick="inc()">سبّح</button><br><br><button class="alt" onclick="resetCounter()">تصفير العداد</button></div></section>
+<section id="calendar" class="page"><h2>التقويم الهجري</h2><div class="card"><div class="verse" id="hijriDate">تحميل التاريخ الهجري...</div><p id="gregDate" class="muted"></p><p class="notice">التاريخ الهجري الحسابي قد يختلف عن التاريخ الرسمي المعتمد على رؤية الهلال في تونس.</p></div></section>
+<section id="search" class="page"><h2>بحث شامل</h2><div class="card"><input id="allSearch" placeholder="ابحث في أسماء السور والأذكار" oninput="searchAll()"><div id="searchResults"></div></div></section>
+<section id="more" class="page"><h2>المزيد</h2><div class="card"><div class="item" onclick="go('adhkar')">الأذكار والأدعية　›</div><div class="item" onclick="go('tasbih')">المسبحة الإلكترونية　›</div><div class="item" onclick="go('calendar')">التقويم الهجري　›</div><div class="item" onclick="go('year')">مواقيت السنة كاملة　›</div><div class="item" onclick="go('settings')">الإعدادات　›</div></div></section>
+<section id="settings" class="page"><h2>الإعدادات</h2><div class="card"><label>عدد صفحات القرآن يومياً</label><input id="planInput" type="number" min="1" max="604" value="1"><button onclick="savePlan()">حفظ الخطة</button><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><button class="alt" onclick="document.body.classList.toggle('dark')">تبديل الوضع الليلي</button></div></section>
+</main>
+<nav class="bottom">
+<button class="nav active" data-id="home" onclick="go('home')"><b>⌂</b>الرئيسية</button>
+<button class="nav" data-id="prayer" onclick="go('prayer')"><b>♧</b>الصلاة</button>
+<button class="nav" data-id="quran" onclick="go('quran')"><b>▤</b>القرآن</button>
+<button class="nav" data-id="adhkar" onclick="go('adhkar')"><b>◷</b>الأذكار</button>
+<button class="nav" data-id="more" onclick="go('more')"><b>•••</b>المزيد</button>
+</nav>
+<script>
+const towns=[["تونس","Tunis"],["أريانة","Ariana"],["بن عروس","Ben Arous"],["منوبة","Manouba"],["نابل","Nabeul"],["زغوان","Zaghouan"],["بنزرت","Bizerte"],["باجة","Beja"],["جندوبة","Jendouba"],["الكاف","Le Kef"],["سليانة","Siliana"],["سوسة","Sousse"],["المنستير","Monastir"],["المهدية","Mahdia"],["صفاقس","Sfax"],["القيروان","Kairouan"],["القصرين","Kasserine"],["سيدي بوزيد","Sidi Bouzid"],["قفصة","Gafsa"],["توزر","Tozeur"],["قبلي","Kebili"],["قابس","Gabes"],["مدنين","Medenine"],["تطاوين","Tataouine"]];
+const names={Fajr:"الفجر",Sunrise:"الشروق",Dhuhr:"الظهر",Asr:"العصر",Maghrib:"المغرب",Isha:"العشاء"};
+const api="https://api.aladhan.com/v1";
+let surahs=[],opened=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function fillCities(){["city","yearCity"].forEach(id=>{let e=document.getElementById(id);e.innerHTML=towns.map(t=>`<option value="${esc(t[1])}">${esc(t[0])}</option>`).join("");});}
+fillCities();
+const now=new Date(),yearSelect=document.getElementById("yearNum");
+for(let y=now.getFullYear()-1;y<=now.getFullYear()+2;y++){let o=document.createElement("option");o.value=y;o.textContent=y;if(y===now.getFullYear())o.selected=true;yearSelect.append(o);}
+function go(id){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.id===id));window.scrollTo(0,0);if(id==="quran"&&!surahs.length)loadSurahs();if(id==="adhkar")drawAzkar();if(id==="prayer")loadPrayer();if(id==="calendar")loadPrayer();if(id==="year")loadYear();}
+function methodParams(){return "method=99&methodSettings=18,null,18&school=0";}
+async function prayerFor(city,date){let d=date||new Date();let ds=[String(d.getDate()).padStart(2,"0"),String(d.getMonth()+1).padStart(2,"0"),d.getFullYear()].join("-");let u=`${api}/timingsByCity/${ds}?city=${encodeURIComponent(city)}&country=Tunisia&${methodParams()}`;let r=await fetch(u);if(!r.ok)throw Error("network");let j=await r.json();if(j.code!==200)throw Error("api");return j.data;}
+function timingHTML(t){return Object.entries(names).map(([k,n])=>`<div class="prayer"><span>${n}</span><span class="time">${esc((t[k]||"").split(" ")[0])}</span></div>`).join("");}
+async function loadPrayer(){let city=document.getElementById("city").value;document.getElementById("homeCity").textContent=towns.find(x=>x[1]===city)?.[0]||city;["homeTimes","prayerList"].forEach(id=>document.getElementById(id).textContent="جاري تحميل المواقيت...");try{let d=await prayerFor(city,new Date());document.getElementById("homeTimes").innerHTML=timingHTML(d.timings);document.getElementById("prayerList").innerHTML=timingHTML(d.timings);let dt=d.date;document.getElementById("todayDate").textContent=dt.readable+" · "+dt.hijri.date;document.getElementById("prayerDate").textContent=dt.readable;document.getElementById("hijriDate").textContent=dt.hijri.day+" "+dt.hijri.month.ar+" "+dt.hijri.year+" هـ";document.getElementById("gregDate").textContent=dt.readable;}catch(e){["homeTimes","prayerList"].forEach(id=>document.getElementById(id).textContent="تعذّر جلب المواقيت. تحقق من الإنترنت أو جرّب لاحقاً.");}}
+async function loadYear(){let city=document.getElementById("yearCity").value,y=Number(yearSelect.value),body=document.getElementById("yearRows"),status=document.getElementById("yearStatus");body.innerHTML="";status.textContent="جاري تحميل تقويم السنة...";try{for(let m=1;m<=12;m++){status.textContent=`تحميل الشهر ${m} من 12...`;let u=`${api}/calendarByCity/${y}/${m}?city=${encodeURIComponent(city)}&country=Tunisia&${methodParams()}`;let r=await fetch(u);if(!r.ok)throw Error();let j=await r.json();if(j.code!==200)throw Error();j.data.forEach(day=>{let t=day.timings,dt=day.date;let tr=document.createElement("tr");tr.innerHTML=`<td>${esc(dt.gregorian.date)}</td>${["Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"].map(k=>`<td dir="ltr">${esc((t[k]||"").split(" ")[0])}</td>`).join("")}`;body.append(tr);});}status.textContent=`اكتمل تحميل أيام سنة ${y} لولاية ${towns.find(x=>x[1]===city)?.[0]||city}.`; }catch(e){status.textContent="تعذّر تحميل التقويم السنوي كاملاً. جرّب مجدداً أو استعمل جدول كل شهر.";}}
+async function loadSurahs(){let box=document.getElementById("surahList");box.textContent="تحميل فهرس القرآن...";try{let r=await fetch("https://api.alquran.cloud/v1/surah");let j=await r.json();if(j.code!==200)throw Error();surahs=j.data;drawSurahs();}catch(e){box.textContent="تعذّر تحميل فهرس القرآن. تحقق من الإنترنت.";}}
+function drawSurahs(){let q=document.getElementById("surahFilter").value.trim();let box=document.getElementById("surahList");box.innerHTML="";surahs.filter(s=>s.name.includes(q)||String(s.number)===q).forEach(s=>{let d=document.createElement("div");d.className="surah";d.innerHTML=`<span class="num">${s.number}</span><div class="surahname"><b>${esc(s.name)}</b><small>السورة ${s.number} · ${s.numberOfAyahs} آية</small></div><button class="alt">فتح</button>`;d.querySelector("button").onclick=()=>openSurah(s);box.append(d);});}
+async function openSurah(s){opened=s;document.getElementById("readerTitle").textContent=s.name;document.getElementById("readerText").textContent="تحميل الآيات...";go("reader");try{let r=await fetch(`https://api.alquran.cloud/v1/surah/${s.number}/quran-uthmani`);let j=await r.json();if(j.code!==200)throw Error();document.getElementById("readerText").innerHTML=j.data.ayahs.map(a=>`<span class="ayah">${esc(a.text)} <small>﴿${a.numberInSurah}﴾</small></span>`).join("");}catch(e){document.getElementById("readerText").textContent="تعذّر تحميل السورة.";}}
+function saveLast(){if(!opened)return;localStorage.setItem("saleti_last",opened.name);document.getElementById("lastShow").textContent=opened.name;alert("تم حفظ اسم آخر سورة.");}
+const azkar={morning:[["أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.",1],["سبحان الله وبحمده",100],["رضيت بالله رباً، وبالإسلام ديناً، وبمحمد ﷺ نبياً",3]],evening:[["أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.",1],["سبحان الله وبحمده",100],["رضيت بالله رباً، وبالإسلام ديناً، وبمحمد ﷺ نبياً",3]],after:[["أستغفر الله",3],["اللهم أنت السلام ومنك السلام تباركت يا ذا الجلال والإكرام",1],["سبحان الله",33],["الحمد لله",33],["الله أكبر",34]],sleep:[["باسمك اللهم أموت وأحيا",1],["سبحان الله",33],["الحمد لله",33],["الله أكبر",34]]};
+function drawAzkar(){let box=document.getElementById("zekrList"),key=document.getElementById("zekrCategory").value;box.innerHTML="";azkar[key].forEach((z,i)=>{let n=0,d=document.createElement("div");d.className="item";let text=document.createElement("div");text.className="verse";text.textContent=z[0];let row=document.createElement("div");row.className="row";let copy=document.createElement("button");copy.className="alt";copy.textContent="نسخ";copy.onclick=()=>navigator.clipboard?.writeText(z[0]);let count=document.createElement("button");count.textContent=`0 / ${z[1]}`;count.onclick=()=>{n=Math.min(n+1,z[1]);count.textContent=n===z[1]?"تم ✓":`${n} / ${z[1]}`;};row.append(copy,count);d.append(text,row);box.append(d);});}
+let counter=Number(localStorage.getItem("saleti_count")||0);function updateCount(){document.getElementById("counter").textContent=counter;localStorage.setItem("saleti_count",counter);}function inc(){counter++;updateCount()}function resetCounter(){counter=0;updateCount()}updateCount();
+function savePlan(){let n=Math.min(604,Math.max(1,Number(document.getElementById("planInput").value)||1));localStorage.setItem("saleti_plan",n);document.getElementById("planShow").textContent=n+" صفحة يومياً";alert("تم حفظ خطة القراءة.");}
+document.getElementById("planInput").value=localStorage.getItem("saleti_plan")||1;document.getElementById("planShow").textContent=(localStorage.getItem("saleti_plan")||1)+" صفحة يومياً";document.getElementById("lastShow").textContent=localStorage.getItem("saleti_last")||"لم يُحفظ بعد";
+function searchAll(){let q=document.getElementById("allSearch").value.trim(),box=document.getElementById("searchResults");box.innerHTML="";if(!q)return;surahs.filter(s=>s.name.includes(q)).forEach(s=>{let b=document.createElement("button");b.className="alt";b.textContent=s.name;b.onclick=()=>openSurah(s);box.append(b);});Object.values(azkar).flat().filter(z=>z[0].includes(q)).forEach(z=>{let p=document.createElement("p");p.textContent=z[0];box.append(p);});}
+</script></body></html>
